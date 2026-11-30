@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "setup:apk": "node scripts/setup-apk.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
@@ -12,7 +13,7 @@
     "test:e2e": "node tests/browser.mjs",
     "gateway": "node gateway/server.mjs",
     "start": "node gateway/server.mjs",
-    "format": "prettier --write src gateway tests config public/assets/*.svg *.json *.ts *.js *.html",
+    "format": "prettier --write src gateway scripts tests config public/assets/*.svg *.json *.ts *.js *.html",
     "check": "npm run lint && npm test && npm run build"
   },
   "dependencies": {
