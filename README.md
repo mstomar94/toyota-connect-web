@@ -18,7 +18,7 @@ Reads retrieve stored information, not a new vehicle report. Endpoint availabili
 
 ## Setup
 
-Use Node.js 24 (the tested runtime) and npm. Live sign-in requires your own authorized Toyota API/Auth0 configuration matching app version 5.1.5, plus an existing Toyota account and OTP delivery channel.
+Use Node.js 24 (the tested runtime) and npm. Public Toyota/Auth0 settings for app version 5.1.5 are included in the configuration examples. Live sign-in still requires a locally supplied Toyota API key, an existing Toyota account and an OTP delivery channel.
 
 ```sh
 npm ci
@@ -27,7 +27,7 @@ cp config/auth.example.json config/auth.private.json
 chmod 600 config/api.private.json config/auth.private.json
 ```
 
-Fill the private copies with your authorized configuration. Example credentials/endpoints are deliberately null and cannot sign in. `apiKey` stays server-side; the auth file requires `clientId`, `startUrl`, `tokenUrl`, optional `revokeUrl`, and any authorized `authHeaders`. Keep `appVersion` and `X-APPVERSION` aligned.
+The copies already contain the public OAuth `clientId`, OTP/token/revocation endpoints, scope, audience, app versions and ordinary request headers recovered from app 5.1.5. Set `apiKey` in `config/api.private.json` to your authorized Toyota API key; its example value remains `null`. Keep the key and any additional credential-bearing headers in the private copies, never in the committed examples. The API key stays server-side. Both `appVersion` and `X-APPVERSION` must remain `5.1.5`, the version supported by this integration.
 
 ```sh
 export TOYOTA_API_CONFIG="$PWD/config/api.private.json"

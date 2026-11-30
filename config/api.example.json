@@ -1,8 +1,11 @@
 {
   "apiKey": null,
   "staticHeaders": {
+    "Content-Type": "application/json",
     "X-APPBRAND": "T",
     "X-APPVERSION": "5.1.5",
+    "x-user-region": "IN",
+    "x-region": "IN",
     "X-OSNAME": "Android",
     "X-CHANNEL": "ONEAPP"
   }

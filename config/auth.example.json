@@ -2,11 +2,13 @@
   "protocol": "auth0-passwordless",
   "appVersion": "5.1.5",
   "versionCode": "219",
-  "clientId": null,
-  "startUrl": null,
-  "tokenUrl": null,
-  "revokeUrl": null,
+  "clientId": "yMEhmw7b8musowO85ZibWoZhyOKPfSS4",
+  "startUrl": "https://login.toyotaidentity.in/passwordless/start",
+  "tokenUrl": "https://login.toyotaidentity.in/oauth/token",
+  "revokeUrl": "https://login.toyotaidentity.in/oauth/revoke",
   "scope": "openid profile email phone offline_access",
   "audience": "oneapp",
-  "authHeaders": {}
+  "authHeaders": {
+    "Content-Type": "application/json; charset=utf-8"
+  }
 }
