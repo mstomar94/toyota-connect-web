@@ -18,28 +18,142 @@ Reads retrieve stored information, not a new vehicle report. Endpoint availabili
 
 ## Setup
 
-Use Node.js 24 (the tested runtime) and npm. Public Toyota/Auth0 settings for app version 5.1.5 are included in the configuration examples. Live sign-in still requires a locally supplied Toyota API key, an existing Toyota account and an OTP delivery channel.
+The repository includes the public Toyota/Auth0 settings, but **does not include the Toyota API key**. A fresh clone cannot sign in until you supply that key locally. There is no API-key registration or issuance flow in this project; the integration was configured by inspecting a locally supplied APK.
+
+### 1. Prerequisites
+
+- [Node.js 24 and npm](https://nodejs.org/en/download) and Git.
+- An existing Toyota i-Connect India account, access to its email/SMS verification codes, and a vehicle linked to that account.
+- Your own locally available Toyota i-Connect **5.1.5 / build 219** APK for the one-time API-key lookup below. APKs are not distributed with this project. Other app versions and regions have not been verified with these contracts.
+- [JADX](https://github.com/skylot/jadx#download) for inspecting the APK locally. Its standard distribution requires 64-bit Java 11 or newer; bundles that include a JRE do not require a separate Java installation. REA was used for the original investigation; it is not needed to run this web client.
+
+The commands below use a POSIX shell on macOS/Linux or WSL. Native Windows credential-file permissions have not been verified.
+
+### 2. Clone and install
 
 ```sh
+git clone https://github.com/mstomar94/toyota-connect-web.git
+cd toyota-connect-web
+node --version
 npm ci
+```
+
+Use Node.js 24 for the commands that follow. Keep the APK outside the checkout or under the ignored `work/` directory.
+
+### 3. Create local configuration
+
+For a fresh clone:
+
+```sh
+umask 077
 cp config/api.example.json config/api.private.json
 cp config/auth.example.json config/auth.private.json
 chmod 600 config/api.private.json config/auth.private.json
 ```
 
-The copies already contain the public OAuth `clientId`, OTP/token/revocation endpoints, scope, audience, app versions and ordinary request headers recovered from app 5.1.5. Set `apiKey` in `config/api.private.json` to your authorized Toyota API key; its example value remains `null`. Keep the key and any additional credential-bearing headers in the private copies, never in the committed examples. The API key stays server-side. Both `appVersion` and `X-APPVERSION` must remain `5.1.5`, the version supported by this integration.
+Existing installations should keep their private files and skip these copy commands. Both private files are ignored by Git and Prettier.
+
+The copies already contain the public OAuth `clientId`, OTP/token/revocation endpoints, scope, audience, versions and ordinary request headers. Keep `appVersion` and `X-APPVERSION` at `5.1.5`; changing the version labels does not add support for another APK.
+
+### 4. Obtain the API key locally
+
+This is a manual, local setup step. No APK importer or automatic extraction command is implemented in this repository.
+
+1. Install JADX from its [official releases](https://github.com/skylot/jadx/releases). On macOS with Homebrew, its documented installation command is `brew install jadx`.
+2. Open your 5.1.5 / build 219 APK in `jadx-gui`. Check the decoded `AndroidManifest.xml` to confirm the app version; the filename alone is not sufficient.
+3. Search for the class `com.toyota.oneapp.network.dataproviders.NetworkDataProviderIml` and open its `apiKey()` method. In the investigated APK, this method returns the app-level API-key string.
+4. Confirm its use in `com.toyota.oneapp.network.interceptor.BasicInterceptor`: the `X-API-KEY` header receives `this.provider.apiKey()`. The separate `getAppSyncApiKey()` and `getAppSyncResolverApiKey()` methods are not the key used here. Neither is the OAuth `clientId`.
+5. In a local editor, open **`config/api.private.json`** and replace only the `null` value of `apiKey` with that returned string, enclosed in JSON double quotes. Preserve `staticHeaders`. Leave `config/api.example.json` unchanged with `apiKey: null`.
+6. Confirm the JSON is valid without printing its contents:
+
+   ```sh
+   node --input-type=module -e 'import { readFileSync } from "node:fs"; JSON.parse(readFileSync("config/api.private.json", "utf8")); console.log("API configuration JSON is valid");'
+   chmod 600 config/api.private.json config/auth.private.json
+   ```
+
+If the class or method differs, stop and verify the APK version instead of guessing another key. This procedure was checked against the 5.1.5 investigation; it is not a generic method for every Toyota release. Obtain and inspect only an APK you are authorized to use. Keep its key, decompiled exports and captures local; do not attach them to issues or commit them. The key does not replace account sign-in and OTP verification.
+
+### 5. Run the app
+
+From the repository root, set both paths explicitly in the terminal that will run the gateway. Configuration is loaded when the gateway starts; `.env` files are not loaded automatically.
 
 ```sh
 export TOYOTA_API_CONFIG="$PWD/config/api.private.json"
 export TOYOTA_AUTH_CONFIG="$PWD/config/auth.private.json"
+npm run build
+npm start
+```
+
+Keep that terminal running and open **[http://127.0.0.1:5174](http://127.0.0.1:5174)**. The gateway serves the built UI and its API from the same local address. Use `127.0.0.1` consistently; `localhost` is not one of the default allowed request origins.
+
+From another terminal, check local configuration readiness:
+
+```sh
+curl --fail --silent --show-error http://127.0.0.1:5174/api/health
+```
+
+Expected output after configuration is complete:
+
+```json
+{ "mode": "live", "ready": true, "writesEnabled": false }
+```
+
+`ready: true` checks required local configuration, not whether Toyota accepts the key or account. The health check does not contact Toyota.
+
+### 6. Sign in
+
+1. Select **Continue with Toyota**.
+2. Choose email or Indian mobile number, enter the identifier for your existing Toyota account, and confirm that it is an existing account.
+3. Request a verification code, then enter the OTP delivered by Toyota.
+4. Once signed in, select your vehicle in the sidebar and open Overview, Vehicle Health, Trips or Find my car. The app displays actual returned data; availability varies by vehicle and account.
+
+Account registration is not implemented. Vehicle commands and business-data writes remain disabled; authentication, refresh and sign-out remain available. Access/refresh tokens and account identifiers stay in gateway memory. Restarting the gateway loses its sessions and requires sign-in again. Sessions also expire after the configured 30-minute idle window.
+
+### Development mode
+
+For hot reload, use this instead of the build/start commands. In the first terminal, export the same two configuration paths from step 5 and run:
+
+```sh
 npm run gateway
 ```
 
-In a second terminal, run `npm run dev`, then open [the UI](http://127.0.0.1:5173). Vite proxies `/api` to the gateway on port 5174. Optional `TOYOTA_LOCALE`, `TOYOTA_OS_VERSION` and `TOYOTA_DEVICE_TIMEZONE` configure known client metadata; unknown values are omitted.
+In a second terminal, from the repository root:
 
-For a compiled local application, run `npm run build` followed by `npm start` in the configured terminal, then open [port 5174](http://127.0.0.1:5174). Both servers bind loopback. GitHub Pages alone cannot run the Node backend; this gateway is not a hosted multi-user service.
+```sh
+npm run dev
+```
 
-Never put credentials in `src/`, `public/`, `VITE_*` variables or commits. Private config files must have permissions 0600 and are ignored by Git/Prettier. Access/refresh tokens and account identifiers remain in gateway memory. Restarting the gateway loses its sessions.
+Open **[http://127.0.0.1:5173](http://127.0.0.1:5173)**. Vite proxies `/api` to the gateway on port 5174. Run only one gateway instance; `npm start` and `npm run gateway` start the same server.
+
+Optional `TOYOTA_LOCALE`, `TOYOTA_OS_VERSION` and `TOYOTA_DEVICE_TIMEZONE` describe known native-client locale, Android OS release and IANA timezone values. Export them in the gateway terminal before starting it only when those values are known. Missing values are omitted and produce a configuration notice; they do not supply device registration or attestation.
+
+### Updating an installation
+
+Keep your existing private configuration. Stop the gateway when ready to end its current session, then run:
+
+```sh
+git pull --ff-only
+npm ci
+npm run build
+```
+
+Set the two configuration paths again if using a new terminal, run `npm start`, and sign in again. Do not recopy example files over a configured private file.
+
+### Troubleshooting
+
+| Symptom                                                     | Check                                                                                                                                                                                                                   |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sign-in button disabled or health reports `ready: false`    | Set both configuration paths in the gateway terminal, supply a nonempty API key in the private API file, and keep both versions at `5.1.5`. Restart the gateway after a configuration change.                           |
+| `CONFIG_PERMISSIONS`                                        | Run `chmod 600 config/api.private.json config/auth.private.json`. Point to the private copies, not the normally readable example files.                                                                                 |
+| Gateway UI returns 404                                      | Run `npm run build` before `npm start`. For development, use the Vite UI on port 5173.                                                                                                                                  |
+| Connection refused, Vite proxy error or port already in use | Confirm one gateway is listening on 127.0.0.1:5174. Reuse it or stop the old instance before starting another.                                                                                                          |
+| `CSRF_REJECTED`                                             | Open the documented `127.0.0.1` URL and reload to establish the local session. Do not mix it with `localhost` or a different port.                                                                                      |
+| Toyota unreachable or OTP delivery fails                    | Check connectivity and DNS for `login.toyotaidentity.in` and `oneapi.telematicsct.in`, and check whether the official app can sign in. If delivery is uncertain, wait for the requested code before requesting another. |
+| Toyota rejects authentication or API reads                  | Re-check the APK version, the `apiKey()` value and the public configuration. A nonempty key passes local readiness even if Toyota later rejects it; upstream access cannot be guaranteed by this client.                |
+| Session disappears after restart or inactivity              | Sign in again. Gateway sessions are in memory and have an idle timeout.                                                                                                                                                 |
+| Trips, health fields or location are empty                  | Inspect the displayed error/empty state. Toyota may not return that data for the selected vehicle; this client does not replace it with demo values or trigger a new vehicle report.                                    |
+
+Both servers bind loopback. GitHub Pages alone cannot run the Node backend; this gateway is not a hosted multi-user service. Never put credentials in `src/`, `public/`, `VITE_*` variables or commits. Private configuration must retain permissions 0600.
 
 ## Optional local artwork
 
