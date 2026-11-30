@@ -1,0 +1,27 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 800 460"
+  role="img"
+  aria-label="Vehicle illustration"
+>
+  <ellipse cx="402" cy="365" rx="288" ry="24" fill="#dce1e8" opacity=".6" />
+  <path
+    d="m155 238 49-94a30 30 0 0 1 27-16h292a34 34 0 0 1 27 13l77 97 45 19v70H117v-55Z"
+    fill="#eef1f5"
+    stroke="#8d99a8"
+    stroke-width="8"
+    stroke-linejoin="round"
+  />
+  <path d="m229 155-40 82h380l-65-82Z" fill="#a5b4c3" />
+  <path d="M365 155v82m110-82 25 82" stroke="#eef1f5" stroke-width="9" />
+  <path
+    d="M119 281h71m403 0h77M288 268h208"
+    stroke="#8d99a8"
+    stroke-width="8"
+    stroke-linecap="round"
+  />
+  <circle cx="234" cy="327" r="52" fill="#46515f" />
+  <circle cx="234" cy="327" r="25" fill="#c8d0d9" />
+  <circle cx="563" cy="327" r="52" fill="#46515f" />
+  <circle cx="563" cy="327" r="25" fill="#c8d0d9" />
+</svg>

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+work/
+evidence/
+coverage/
+**/*.private.json
+.env
+.env.*

@@ -1,0 +1,9 @@
+{
+  "apiKey": null,
+  "staticHeaders": {
+    "X-APPBRAND": "T",
+    "X-APPVERSION": "5.1.5",
+    "X-OSNAME": "Android",
+    "X-CHANNEL": "ONEAPP"
+  }
+}

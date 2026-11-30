@@ -1,0 +1,105 @@
+.vehicle-map-frame {
+  position: relative;
+  border: 1px solid #e3e7ed;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.vehicle-map-canvas {
+  height: 440px;
+  width: 100%;
+  isolation: isolate;
+  z-index: 0;
+  background: #edf0f2;
+  font-family: inherit;
+}
+.vehicle-map-canvas:focus-visible {
+  outline: 3px solid #e80b2377;
+  outline-offset: -4px;
+}
+.vehicle-map .vehicle-map-pin {
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #e80b23;
+  box-shadow:
+    0 0 0 8px #e80b2326,
+    0 2px 8px #26304466;
+}
+.vehicle-map .vehicle-map-pin:focus-visible {
+  outline: 3px solid #202329;
+  outline-offset: 8px;
+}
+.vehicle-map-canvas .leaflet-control-attribution {
+  max-width: 100%;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.vehicle-map-recenter {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-height: 36px;
+  padding: 8px 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px #2630441a;
+  font-size: 11px;
+}
+.vehicle-map-loading {
+  position: absolute;
+  left: 16px;
+  bottom: 28px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 12px;
+}
+.vehicle-map-warning {
+  margin: 12px 0 0;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.vehicle-map-warning > span {
+  flex: 1;
+}
+.vehicle-location-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 16px;
+}
+.vehicle-location-details > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.vehicle-location-details p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.vehicle-location-details .vehicle-location-coordinates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #343b46;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.vehicle-location-details .vehicle-location-time {
+  margin-top: 4px;
+  font-size: 10px;
+}
+.vehicle-location-details > a {
+  min-height: 38px;
+  font-size: 11px;
+}
+@media (max-width: 760px) {
+  .vehicle-map-canvas {
+    height: 360px;
+  }
+  .vehicle-map-recenter > span {
+    display: none;
+  }
+}

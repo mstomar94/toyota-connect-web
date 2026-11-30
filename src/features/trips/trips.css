@@ -1,0 +1,27 @@
+.trip-history-summary {
+  margin-bottom: var(--layout-gap);
+}
+.trip-history-summary h3 {
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.trip-history-summary .metric > .soft-icon {
+  display: none;
+}
+@media (max-width: 760px) {
+  .trip-history-summary .summary-tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .trip-history-summary .metric {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .trip-history-summary .metric > strong {
+    margin: 0;
+    font-size: 18px;
+  }
+}

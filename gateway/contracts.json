@@ -1,0 +1,1188 @@
+[
+  {
+    "id": "garage",
+    "label": "Your vehicles",
+    "family": "garage",
+    "method": "GET",
+    "path": "/{version}/vehicle/guid",
+    "headers": [],
+    "parameters": [],
+    "requiresVehicle": false,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getUserVehicleList",
+      "dex": "classes5.dex",
+      "methodIndex": 19931,
+      "annotationOffset": 8404390,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "account",
+    "label": "Account profile",
+    "family": "settings",
+    "method": "GET",
+    "path": "/v1/account",
+    "headers": ["X-BRAND", "GUID"],
+    "parameters": [],
+    "requiresVehicle": false,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getAccountInfo",
+      "dex": "classes5.dex",
+      "methodIndex": 19870,
+      "annotationOffset": 8403806,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "vehicle-detail",
+    "label": "Vehicle details",
+    "family": "garage",
+    "method": "GET",
+    "path": "/v1/one/vehicle",
+    "headers": ["VIN", "REGNO"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getVehicleDetail",
+      "dex": "classes5.dex",
+      "methodIndex": 19932,
+      "annotationOffset": 8402708,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "vehicle-specs",
+    "label": "Vehicle specifications",
+    "family": "garage",
+    "method": "GET",
+    "path": "/v1/vehicle/vehicle-spec",
+    "headers": ["VIN"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getVehicleSpec",
+      "dex": "classes5.dex",
+      "methodIndex": 19938,
+      "annotationOffset": 8404437,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "vehicle-status",
+    "label": "Vehicle status",
+    "family": "health",
+    "method": "GET",
+    "path": "/v1/global/remote/status",
+    "headers": ["VIN"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getVehicleStatus",
+      "dex": "classes5.dex",
+      "methodIndex": 19939,
+      "annotationOffset": 8400955,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "telemetry",
+    "label": "Odometer & telemetry",
+    "family": "health",
+    "method": "GET",
+    "path": "/v2/telemetry",
+    "headers": ["x-region", "x-BRAND", "VIN", "generation"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getOdometerDetails",
+      "dex": "classes5.dex",
+      "methodIndex": 19906,
+      "annotationOffset": 8406597,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "health-status",
+    "label": "Health status",
+    "family": "health",
+    "method": "GET",
+    "path": "/v1/vehiclehealth/status",
+    "headers": ["VIN", "X-BRAND", "GENERATION", "X-REGION"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getVehicleHealthStatus",
+      "dex": "classes5.dex",
+      "methodIndex": 19935,
+      "annotationOffset": 8406700,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "health-report",
+    "label": "India health report",
+    "family": "health",
+    "method": "GET",
+    "path": "/v3/vehiclehealth/report",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "l",
+      "dex": "classes5.dex",
+      "methodIndex": 63076,
+      "annotationOffset": 8801415,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "recalls",
+    "label": "Campaigns & recalls",
+    "family": "health",
+    "method": "GET",
+    "path": "/v1/campaigns/recall",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "Z0",
+      "dex": "classes5.dex",
+      "methodIndex": 63047,
+      "annotationOffset": 8801366,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "location",
+    "label": "Last vehicle location",
+    "family": "location",
+    "method": "GET",
+    "path": "/v1/legacy/remote/vehicle-location",
+    "headers": ["X-BRAND", "VIN"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "R",
+      "dex": "classes5.dex",
+      "methodIndex": 63030,
+      "annotationOffset": 8400332,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "tracking-history",
+    "label": "Tracking history",
+    "family": "location",
+    "method": "GET",
+    "path": "/v1/live-tracking/history",
+    "headers": ["VIN"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusCoroutineServiceApi;",
+      "method": "getLiveTrackingHistory",
+      "dex": "classes5.dex",
+      "methodIndex": 19822,
+      "annotationOffset": 8403038,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "trips",
+    "label": "Driving trips",
+    "family": "trips",
+    "method": "GET",
+    "path": "/v3/canbus/trip",
+    "headers": ["VIN", "generation", "x-brand"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "D",
+      "dex": "classes5.dex",
+      "methodIndex": 63002,
+      "annotationOffset": 8404995,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "ev-trips",
+    "label": "Trip history",
+    "family": "trips",
+    "method": "GET",
+    "path": "/v4/canbus/trip",
+    "headers": ["VIN", "generation", "x-brand"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "u0",
+      "dex": "classes5.dex",
+      "methodIndex": 63095,
+      "annotationOffset": 8802052,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "driver-score",
+    "label": "Driving score",
+    "family": "trips",
+    "method": "GET",
+    "path": "/v3/canbus/score",
+    "headers": ["VIN", "generation", "x-brand"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "w0",
+      "dex": "classes5.dex",
+      "methodIndex": 63099,
+      "annotationOffset": 8405098,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "trip-events",
+    "label": "Trip events",
+    "family": "trips",
+    "method": "GET",
+    "path": "/v1/canbus/trip-events",
+    "headers": ["VIN", "generation", "x-brand", "tripId"],
+    "parameters": [
+      {
+        "name": "tripId",
+        "location": "Header",
+        "required": true,
+        "type": "text"
+      }
+    ],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "v0",
+      "dex": "classes5.dex",
+      "methodIndex": 63097,
+      "annotationOffset": 8802146,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "security-status",
+    "label": "Immobilization status",
+    "family": "safety",
+    "method": "GET",
+    "path": "/v2/safety/mobilization/status",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "h1",
+      "dex": "classes5.dex",
+      "methodIndex": 63069,
+      "annotationOffset": 8801510,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "theft-status",
+    "label": "Theft-alarm status",
+    "family": "safety",
+    "method": "GET",
+    "path": "/v2/safety/theft-alarm/vehicle/status",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "j0",
+      "dex": "classes5.dex",
+      "methodIndex": 63073,
+      "annotationOffset": 8800923,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "rsa-problems",
+    "label": "Roadside problem types",
+    "family": "safety",
+    "method": "GET",
+    "path": "/v3/rsa/problems",
+    "headers": [],
+    "parameters": [],
+    "requiresVehicle": false,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "p0",
+      "dex": "classes5.dex",
+      "methodIndex": 63085,
+      "annotationOffset": 8800621,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only",
+    "staticHeaders": {
+      "Content-Type": "application/json",
+      "Accept-Encoding": "deflate"
+    }
+  },
+  {
+    "id": "rsa-cases",
+    "label": "Roadside assistance cases",
+    "family": "safety",
+    "method": "GET",
+    "path": "/v3/rsa/case",
+    "headers": ["vin", "datetime"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "I0",
+      "dex": "classes5.dex",
+      "methodIndex": 63013,
+      "annotationOffset": 8800713,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "charge-summary",
+    "label": "Charging summary",
+    "family": "charging",
+    "method": "GET",
+    "path": "v1/ev/charge/summary",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "O0",
+      "dex": "classes5.dex",
+      "methodIndex": 63025,
+      "annotationOffset": 8802842,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "charge-history",
+    "label": "Charging history",
+    "family": "charging",
+    "method": "GET",
+    "path": "v1/ev/history",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "k0",
+      "dex": "classes5.dex",
+      "methodIndex": 63075,
+      "annotationOffset": 8802744,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "charge-schedules",
+    "label": "Charging schedules",
+    "family": "charging",
+    "method": "GET",
+    "path": "v1/ev/charge/schedule",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "h",
+      "dex": "classes5.dex",
+      "methodIndex": 63068,
+      "annotationOffset": 8802888,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "climate-schedules",
+    "label": "Climate reservations",
+    "family": "remote",
+    "method": "GET",
+    "path": "/v1/remote/climate/schedule",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/mm21/CoroutineService21mmApi;",
+      "method": "getClimateSchedule",
+      "dex": "classes5.dex",
+      "methodIndex": 20780,
+      "annotationOffset": 8421186,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "engine-status",
+    "label": "Remote engine status",
+    "family": "remote",
+    "method": "GET",
+    "path": "/v1/global/remote/engine-status",
+    "headers": ["x-brand", "vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getRemoteEngineStatus",
+      "dex": "classes5.dex",
+      "methodIndex": 19914,
+      "annotationOffset": 8407643,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "appointments",
+    "label": "Service appointments",
+    "family": "service",
+    "method": "GET",
+    "path": "/v3/maintenance/appointment",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "b1",
+      "dex": "classes5.dex",
+      "methodIndex": 63052,
+      "annotationOffset": 8798435,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "service-history",
+    "label": "Service history",
+    "family": "service",
+    "method": "GET",
+    "path": "/v1/servicehistory/vehicle/summary",
+    "headers": ["VIN", "datetime"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "x",
+      "dex": "classes5.dex",
+      "methodIndex": 63100,
+      "annotationOffset": 8404572,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only",
+    "staticHeaders": {
+      "Content-Type": "application/json",
+      "Accept-Encoding": "deflate"
+    }
+  },
+  {
+    "id": "service-detail",
+    "label": "Service record details",
+    "family": "service",
+    "method": "GET",
+    "path": "/v1/servicehistory/vehicle/roDetails",
+    "headers": ["VIN", "dealerCd", "roNumber", "datetime"],
+    "parameters": [
+      {
+        "name": "dealerCd",
+        "location": "Header",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "name": "roNumber",
+        "location": "Header",
+        "required": true,
+        "type": "text"
+      }
+    ],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "z0",
+      "dex": "classes5.dex",
+      "methodIndex": 63105,
+      "annotationOffset": 8799859,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only",
+    "staticHeaders": {
+      "Content-Type": "application/json",
+      "Accept-Encoding": "deflate"
+    }
+  },
+  {
+    "id": "ownership-cost",
+    "label": "Ownership costs",
+    "family": "service",
+    "method": "GET",
+    "path": "/v2/maintenance/ownership-cost/summary",
+    "headers": ["VIN"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "B",
+      "dex": "classes5.dex",
+      "methodIndex": 62998,
+      "annotationOffset": 8799714,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only",
+    "staticHeaders": {
+      "Content-Type": "application/json",
+      "Accept-Encoding": "deflate"
+    }
+  },
+  {
+    "id": "service-expenses",
+    "label": "General service expenses",
+    "family": "service",
+    "method": "GET",
+    "path": "/v2/maintenance/ownership-cost/{YEAR}/GS",
+    "headers": ["VIN"],
+    "parameters": [
+      {
+        "name": "YEAR",
+        "location": "Path",
+        "required": true,
+        "type": "text"
+      }
+    ],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "a1",
+      "dex": "classes5.dex",
+      "methodIndex": 63049,
+      "annotationOffset": 8799757,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only",
+    "staticHeaders": {
+      "Content-Type": "application/json",
+      "Accept-Encoding": "deflate"
+    }
+  },
+  {
+    "id": "body-expenses",
+    "label": "Body repair expenses",
+    "family": "service",
+    "method": "GET",
+    "path": "/v2/maintenance/ownership-cost/{YEAR}/BP",
+    "headers": ["VIN"],
+    "parameters": [
+      {
+        "name": "YEAR",
+        "location": "Path",
+        "required": true,
+        "type": "text"
+      }
+    ],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "p",
+      "dex": "classes5.dex",
+      "methodIndex": 63084,
+      "annotationOffset": 8799813,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only",
+    "staticHeaders": {
+      "Content-Type": "application/json",
+      "Accept-Encoding": "deflate"
+    }
+  },
+  {
+    "id": "preferred-dealer",
+    "label": "Preferred dealer",
+    "family": "service",
+    "method": "GET",
+    "path": "/v1/preferred-dealer",
+    "headers": ["X-REGION", "VIN"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getPreferredDealer",
+      "dex": "classes5.dex",
+      "methodIndex": 19909,
+      "annotationOffset": 8401939,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "dealers",
+    "label": "Dealer search",
+    "family": "service",
+    "method": "GET",
+    "path": "/v1/one/dealers",
+    "headers": ["X-REGION", "userLatitude", "userLongitude"],
+    "parameters": [
+      {
+        "name": "userLatitude",
+        "location": "Header",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "name": "userLongitude",
+        "location": "Header",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "name": "brandId",
+        "location": "Query",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "name": "city",
+        "location": "Query",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "name": "state",
+        "location": "Query",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "name": "query",
+        "location": "Query",
+        "required": true,
+        "type": "text"
+      }
+    ],
+    "requiresVehicle": false,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getDealersListByAddress",
+      "dex": "classes5.dex",
+      "methodIndex": 19886,
+      "annotationOffset": 8405976,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "estimate-cities",
+    "label": "Service-estimate cities",
+    "family": "service",
+    "method": "GET",
+    "path": "/v1/vehicle-maintenance-services/service-est-calc/dealers/cities",
+    "headers": [],
+    "parameters": [],
+    "requiresVehicle": false,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "e1",
+      "dex": "classes5.dex",
+      "methodIndex": 63061,
+      "annotationOffset": 8800324,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only",
+    "staticHeaders": {
+      "Content-Type": "application/json",
+      "Accept-Encoding": "deflate"
+    }
+  },
+  {
+    "id": "estimate-fuel-types",
+    "label": "Service fuel types",
+    "family": "service",
+    "method": "GET",
+    "path": "/v1/vehicle-maintenance-services/service-est-calc/fuel-types",
+    "headers": [],
+    "parameters": [],
+    "requiresVehicle": false,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "q0",
+      "dex": "classes5.dex",
+      "methodIndex": 63087,
+      "annotationOffset": 8800364,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only",
+    "staticHeaders": {
+      "Content-Type": "application/json",
+      "Accept-Encoding": "deflate"
+    }
+  },
+  {
+    "id": "subscriptions",
+    "label": "Subscription details",
+    "family": "ownership",
+    "method": "GET",
+    "path": "/v1/subscription",
+    "headers": ["X-BRAND", "DATETIME", "VIN"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getSubscriptionInfo",
+      "dex": "classes5.dex",
+      "methodIndex": 19923,
+      "annotationOffset": 8405203,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only",
+    "staticHeaders": {
+      "Accept-Encoding": "deflate"
+    }
+  },
+  {
+    "id": "warranty",
+    "label": "Extended warranty",
+    "family": "ownership",
+    "method": "GET",
+    "path": "/v3/maintenance/ewr/warranty-details",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "o0",
+      "dex": "classes5.dex",
+      "methodIndex": 63083,
+      "annotationOffset": 8799365,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "insurance-products",
+    "label": "Insurance products",
+    "family": "ownership",
+    "method": "GET",
+    "path": "/v2/insurance/products",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "Y",
+      "dex": "classes5.dex",
+      "methodIndex": 63044,
+      "annotationOffset": 8798330,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "insurance-policy",
+    "label": "Insurance policy",
+    "family": "ownership",
+    "method": "GET",
+    "path": "/v2/insurance/policy",
+    "headers": ["policyNumber", "vin"],
+    "parameters": [
+      {
+        "name": "policyNumber",
+        "location": "Header",
+        "required": true,
+        "type": "text"
+      }
+    ],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "i0",
+      "dex": "classes5.dex",
+      "methodIndex": 63071,
+      "annotationOffset": 8798376,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "finance",
+    "label": "Finance contracts",
+    "family": "ownership",
+    "method": "GET",
+    "path": "/v2/loan/contract",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "d",
+      "dex": "classes5.dex",
+      "methodIndex": 63056,
+      "annotationOffset": 8798212,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "smiles",
+    "label": "Smiles passbook",
+    "family": "ownership",
+    "method": "GET",
+    "path": "/v2/maintenance/smiles/summary",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "n0",
+      "dex": "classes5.dex",
+      "methodIndex": 63081,
+      "annotationOffset": 8799316,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "smiles-info",
+    "label": "Smiles package details",
+    "family": "ownership",
+    "method": "GET",
+    "path": "/v2/maintenance/smiles/info",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "t",
+      "dex": "classes5.dex",
+      "methodIndex": 63092,
+      "annotationOffset": 8799215,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "manual",
+    "label": "India owner manual",
+    "family": "explore",
+    "method": "GET",
+    "path": "/v1/vehicle-maintenance-services/user-manual/{katashikiCode}/{suffixCode}/{modelyear}",
+    "headers": ["vin"],
+    "parameters": [
+      {
+        "name": "katashikiCode",
+        "location": "Path",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "name": "suffixCode",
+        "location": "Path",
+        "required": true,
+        "type": "text"
+      },
+      {
+        "name": "modelyear",
+        "location": "Path",
+        "required": true,
+        "type": "text"
+      }
+    ],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lk6/a;",
+      "method": "C0",
+      "dex": "classes5.dex",
+      "methodIndex": 63001,
+      "annotationOffset": 8799509,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "videos",
+    "label": "Vehicle tutorials",
+    "family": "explore",
+    "method": "GET",
+    "path": "/v1/videos",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getHowToVideos",
+      "dex": "classes5.dex",
+      "methodIndex": 19897,
+      "annotationOffset": 8407773,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "marketing",
+    "label": "Toyota offers",
+    "family": "explore",
+    "method": "GET",
+    "path": "/v3/marketing/banner",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getMarketingBanner",
+      "dex": "classes5.dex",
+      "methodIndex": 19899,
+      "annotationOffset": 8408800,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only",
+    "staticHeaders": {
+      "Content-Type": "application/json"
+    }
+  },
+  {
+    "id": "surveys",
+    "label": "Owner surveys",
+    "family": "explore",
+    "method": "GET",
+    "path": "/v3/marketing/surveys",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getMarketingSurveys",
+      "dex": "classes5.dex",
+      "methodIndex": 19901,
+      "annotationOffset": 8408864,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "contacts",
+    "label": "Toyota contact options",
+    "family": "explore",
+    "method": "GET",
+    "path": "/v1/feedback/contacts",
+    "headers": ["x-brand", "x-region"],
+    "parameters": [],
+    "requiresVehicle": false,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getTkmContactOptions",
+      "dex": "classes5.dex",
+      "methodIndex": 19925,
+      "annotationOffset": 8409044,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "notifications",
+    "label": "Notification inbox",
+    "family": "notifications",
+    "method": "GET",
+    "path": "/v1/notification/history",
+    "headers": ["GUID"],
+    "parameters": [],
+    "requiresVehicle": false,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "sendNotificationHistoryRequest",
+      "dex": "classes5.dex",
+      "methodIndex": 19961,
+      "annotationOffset": 8401853,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "notification-preferences",
+    "label": "Notification preferences",
+    "family": "settings",
+    "method": "GET",
+    "path": "/v2/notification-preferences",
+    "headers": [],
+    "parameters": [],
+    "requiresVehicle": false,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/cy17plus/CY17PlusServiceAPI;",
+      "method": "getNotifications",
+      "dex": "classes5.dex",
+      "methodIndex": 19905,
+      "annotationOffset": 8407174,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "guest-profile",
+    "label": "Guest-driver limits",
+    "family": "safety",
+    "method": "GET",
+    "path": "/v2/ubi/profile",
+    "headers": ["vin"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": true,
+    "evidence": {
+      "owner": "Ll6/b;",
+      "method": "f0",
+      "dex": "classes5.dex",
+      "methodIndex": 64417,
+      "annotationOffset": 8820973,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only"
+  },
+  {
+    "id": "climate-settings",
+    "label": "Climate settings",
+    "family": "remote",
+    "method": "GET",
+    "path": "/v1/global/remote/climate-settings",
+    "headers": ["temperature", "VIN"],
+    "parameters": [],
+    "requiresVehicle": true,
+    "write": false,
+    "supported": false,
+    "evidence": {
+      "owner": "Lcom/toyota/oneapp/network/api/mm21/CoroutineService21mmApi;",
+      "method": "getClimateSettings",
+      "dex": "classes5.dex",
+      "methodIndex": 20782,
+      "annotationOffset": 8421032,
+      "apkSha256": "39bad167967ef5bee775c53b424f53b051a3d7ef4843d3791f3834a42b2c9636"
+    },
+    "verification": "static-only",
+    "blockedReason": "The API declares a temperature header; its unit/value convention needs caller and runtime corroboration before this read is enabled."
+  }
+]

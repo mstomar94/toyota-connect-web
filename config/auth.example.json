@@ -1,0 +1,12 @@
+{
+  "protocol": "auth0-passwordless",
+  "appVersion": "5.1.5",
+  "versionCode": "219",
+  "clientId": null,
+  "startUrl": null,
+  "tokenUrl": null,
+  "revokeUrl": null,
+  "scope": "openid profile email phone offline_access",
+  "audience": "oneapp",
+  "authHeaders": {}
+}
